@@ -1,0 +1,80 @@
+---
+title: "Shield"
+sidebarTitle: "Overview"
+description: "Shield finds abuse on your API, such as scanners, agentic pentest tools, and credential hunting, and blocks the person behind it."
+---
+
+import EarlyAccess from "/snippets/shield-early-access.mdx";
+
+<EarlyAccess />
+
+Shield is an SDK and a service. You add one middleware to your API. Shield watches how each user and client uses the API and blocks the ones looking for a way in.
+
+## What Shield catches
+
+- Scanners that request paths your API does not serve, such as `/.env`, `/.git/config`, or `/wp-admin`.
+- Path and parameter guessing.
+- Injection strings in queries, bodies, and headers.
+- Agentic pentest tools that walk every route, swap IDs, and drop auth headers.
+- Requests hunting for credentials, API keys, backups, and config files.
+
+A block covers the person, not only the IP. It follows them across IPs, sessions, and API keys. When you tell Shield who is signed in, it also links accounts used on the same device.
+
+## How it works
+
+Shield has two paths. The request path runs inside your app on every request. The background path sends events to Shield and brings bans back.
+
+```mermaid
+flowchart TB
+  subgraph app["Your app: on every request"]
+    req["Request"] --> mw["Shield middleware"]
+    mw --> decision{"On the ban list?"}
+    decision -->|"no"| route["Your route"]
+    decision -->|"yes"| ban["403"]
+  end
+  subgraph bg["In the background"]
+    queue[("Event queue")] -->|"masked events, in batches"| shield["Shield"]
+    shield -->|"bans, streamed or polled"| list[("Ban list in memory")]
+  end
+  route --> queue
+  ban --> queue
+  list -.-> mw
+```
+
+**On the request path**, the middleware:
+
+1. Reads the signed-in user from your `actor` hook, if you set one.
+2. Checks the request against the ban list in memory. There is no network call.
+3. Returns a `403`, or runs your route.
+4. Adds the request and its response status to a queue.
+
+**In the background**, the SDK:
+
+1. Masks each queued event and sends it to Shield in a batch, once a second or every 100 requests.
+2. Keeps a stream open to Shield. When Shield bans someone, the ban reaches every server running the SDK within seconds.
+
+On serverless platforms where a stream can't stay open, the SDK polls for bans every 10 seconds and also picks them up from each batch reply.
+
+## Fail open
+
+Shield never takes your API down.
+
+- If Shield is unreachable, requests go through. The SDK keeps the ban list it has, holds up to 10,000 events in a queue, and sends them when Shield is back.
+- If anything inside the SDK fails, the request goes through. The SDK logs the error at most once a minute.
+- If your `actor` hook throws, the request counts as anonymous.
+- Until the first ban list arrives at startup, the SDK blocks nothing.
+
+## What Shield receives
+
+The SDK masks values to their shape before they leave your server. Cookies and the `Authorization` header are hashed. Fields named like passwords, tokens, and card numbers are redacted. See [What gets sent](/shield/what-gets-sent).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/shield/quickstart">
+    Create a key, add the middleware, and start in Watch.
+  </Card>
+  <Card title="Identify users" icon="user" href="/shield/identify-users">
+    Tell Shield who is signed in, so a ban follows the person.
+  </Card>
+</CardGroup>

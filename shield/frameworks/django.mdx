@@ -1,0 +1,70 @@
+---
+title: "Shield for Django"
+sidebarTitle: "Django"
+description: "Add Shield to a Django app as middleware."
+---
+
+import EarlyAccess from "/snippets/shield-early-access.mdx";
+
+<EarlyAccess />
+
+## Install
+
+```bash
+pip install superlog-shield
+```
+
+Python 3.9 or later.
+
+## Add the middleware
+
+Add Shield to `MIDDLEWARE` after `AuthenticationMiddleware`, and configure it in `SUPERLOG_SHIELD`:
+
+```python settings.py
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "superlog_shield.django.ShieldMiddleware",
+    # ...
+]
+
+SUPERLOG_SHIELD = {
+    "key": os.environ["SHIELD_KEY"],
+    "actor": "myapp.shield.actor",
+}
+```
+
+```python myapp/shield.py
+def actor(request):
+    user = request.user
+    if not user.is_authenticated:
+        return None
+    return {"email": user.email, "attributes": {"id": user.pk}}
+```
+
+- `actor`, `attributes`, and `on_ban` can be callables or dotted paths. They get the Django `HttpRequest`.
+- Every other key in `SUPERLOG_SHIELD` is a Shield option, such as `proxy` or `capture`.
+- See [Identify users](/shield/identify-users).
+
+## Request bodies
+
+The Django middleware captures a body only when it is 8 KB or smaller. To capture the first 8 KB of larger bodies, wrap the WSGI app with [`superlog_shield.wsgi`](/shield/frameworks/flask) instead.
+
+## Client IP
+
+`proxy="auto"` detects Cloudflare, Vercel, Fly.io, and AWS. Behind another proxy, such as nginx, name the header:
+
+```python
+SUPERLOG_SHIELD = {
+    "key": os.environ["SHIELD_KEY"],
+    "proxy": ["x-real-ip"],
+}
+```
+
+See [Client IP](/shield/what-gets-sent#client-ip).
+
+## Check it works
+
+Send a few requests and open **Shield** › **Overview**. They show up within a few seconds.

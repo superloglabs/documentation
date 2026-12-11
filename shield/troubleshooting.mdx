@@ -1,0 +1,36 @@
+---
+title: "Troubleshooting Shield"
+sidebarTitle: "Troubleshooting"
+description: "Fix missing events, wrong IPs, and requests that are blocked or not blocked."
+---
+
+import EarlyAccess from "/snippets/shield-early-access.mdx";
+
+<EarlyAccess />
+
+<AccordionGroup>
+  <Accordion title="No requests show up">
+    - Check that `SHIELD_KEY` is set where the app runs, and that it starts with `shk_live_`. With a wrong key, the SDK logs one error and stops sending.
+    - Check that the middleware is mounted before your routes and that requests reach it.
+    - The SDK sends nothing until it has fetched the ban list once at startup. Check that your server can reach `superlog.sh` over HTTPS.
+  </Accordion>
+  <Accordion title="Every request has the same IP">
+    The app is behind a proxy that `proxy: "auto"` does not detect, so Shield sees the proxy's address. Set `proxy` to the header your proxy writes, such as `["x-real-ip"]`. See [Client IP](/shield/what-gets-sent#client-ip).
+  </Accordion>
+  <Accordion title="Shield lists someone but doesn't block them">
+    - Check that the mode is **Block**, not **Watch only**.
+    - Check the never-block rules in **Blocklist**. A matching IP, route, or safe user always goes through.
+    - On serverless platforms, the SDK polls for bans every 10 seconds, so a new ban can take that long to arrive.
+  </Accordion>
+  <Accordion title="A real user is blocked">
+    Ask them for the reference in the `403` response, find the ban in **Users**, and click **Unblock**. Click **Mark as safe** so Shield never blocks them again.
+  </Accordion>
+  <Accordion title="Events are lost when the process stops">
+    The SDK sends events once a second. Call `shield.close()` before the process exits so it sends what is left in the queue.
+  </Accordion>
+  <Accordion title="Request bodies are missing">
+    - Express: mount Shield after your body parser. Shield reads `req.body`.
+    - Django: the middleware captures bodies up to 8 KB. Wrap the WSGI app to capture larger ones.
+    - Shield captures only JSON, form, GraphQL, and `text/*` bodies, and only when `capture.body` is not `off` for the path.
+  </Accordion>
+</AccordionGroup>

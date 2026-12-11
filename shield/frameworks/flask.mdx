@@ -1,0 +1,55 @@
+---
+title: "Shield for Flask"
+sidebarTitle: "Flask"
+description: "Add Shield to a Flask app, or any WSGI app."
+---
+
+import EarlyAccess from "/snippets/shield-early-access.mdx";
+
+<EarlyAccess />
+
+## Install
+
+```bash
+pip install superlog-shield
+```
+
+Python 3.9 or later.
+
+## Add the middleware
+
+Wrap the WSGI app:
+
+```python app.py
+import os
+from flask import Flask
+from superlog_shield.wsgi import ShieldMiddleware
+
+app = Flask(__name__)
+
+def actor(environ):
+    token = environ.get("HTTP_AUTHORIZATION", "").removeprefix("Bearer ")
+    user = find_user_by_token(token) if token else None
+    if user is None:
+        return None
+    return {"email": user.email, "attributes": {"id": user.id}}
+
+app.wsgi_app = ShieldMiddleware(app.wsgi_app, key=os.environ["SHIELD_KEY"], actor=actor)
+```
+
+- Shield runs before Flask, so the `actor` hook gets the WSGI `environ`, not a Flask request. Look up the user from the session cookie or token yourself. `find_user_by_token` stands for your own lookup. See [Identify users](/shield/identify-users).
+- Shield reads the first 8 KB of the body and replays it to your app, so your routes still get the full body.
+
+## Client IP
+
+`proxy="auto"` detects Cloudflare, Vercel, Fly.io, and AWS. Behind another proxy, such as nginx, name the header:
+
+```python
+ShieldMiddleware(app.wsgi_app, key=os.environ["SHIELD_KEY"], proxy=["x-real-ip"])
+```
+
+See [Client IP](/shield/what-gets-sent#client-ip).
+
+## Check it works
+
+Send a few requests and open **Shield** › **Overview**. They show up within a few seconds.

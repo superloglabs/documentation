@@ -1,0 +1,46 @@
+---
+title: "Watch, Block, and never-block rules"
+sidebarTitle: "Watch and Block"
+description: "Choose whether Shield blocks or only watches, and set the IPs, routes, and users it must never block."
+---
+
+import EarlyAccess from "/snippets/shield-early-access.mdx";
+
+<EarlyAccess />
+
+## Modes
+
+Set the mode in **Shield** › **Setup**, under **When Shield spots abuse**.
+
+| Mode | What happens |
+|---|---|
+| **Off** | Shield bans no one. The SDK keeps sending events. |
+| **Watch only** | Shield decides who to ban and lists them in **Users**, but the SDK lets every request through. |
+| **Block** | The SDK blocks banned users with a `403`. |
+
+Start with **Watch only**. Check **Users** for a few days, then switch to **Block**. The change reaches every server running the SDK within seconds. You don't redeploy.
+
+In Watch only, `shield(request)` returns `{ ban: false }` for every request, so custom checks in your code don't block either.
+
+## Ban length
+
+**Block for** sets how long a ban lasts: 15 minutes, 1 hour, 24 hours, or 7 days. When a ban ends, the SDK drops it. If the abuse starts again, Shield bans again.
+
+## Never block
+
+Never-block rules are checked before any ban. A request that matches one always goes through.
+
+| Rule | Example | Use for |
+|---|---|---|
+| IP or CIDR range | `203.0.113.0/24` | Your office, VPN, and internal services. |
+| Route | `/webhooks/*` | Webhooks, health checks, and routes only machines call. |
+| Safe user | Open the user in **Users** and click **Mark as safe**. | Your team, test accounts, and partners that run scanners on purpose. |
+
+Add IP and route rules in **Setup** or **Blocklist**, under **Never block**. A route ending in `*` matches every path that starts with it.
+
+## Block and unblock by hand
+
+- To block someone, open **Blocklist** and enter an IP, email, or user ID, with a reason.
+- To lift a ban, click **Unblock** in **Users** or **Blocklist**. Every SDK drops it within seconds.
+
+A manual block works in Block mode only.

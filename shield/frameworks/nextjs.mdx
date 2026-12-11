@@ -1,0 +1,49 @@
+---
+title: "Shield for Next.js"
+sidebarTitle: "Next.js"
+description: "Add Shield to a Next.js app in middleware.ts."
+---
+
+import EarlyAccess from "/snippets/shield-early-access.mdx";
+
+<EarlyAccess />
+
+## Install
+
+```bash
+npm install @superlog/shield
+```
+
+## Add the middleware
+
+```ts middleware.ts
+import { createShield } from "@superlog/shield/next";
+import type { NextRequest } from "next/server";
+
+const shield = createShield({ key: process.env.SHIELD_KEY! });
+
+export const middleware = shield.middleware({
+  actor: async (req: NextRequest) => {
+    const session = await getSession(req);
+    return session ? { email: session.user.email, attributes: { id: session.user.id } } : null;
+  },
+});
+
+export const config = {
+  matcher: ["/api/:path*"],
+};
+```
+
+- `getSession` stands for your auth library's session lookup. See [Identify users](/shield/identify-users).
+- Use `matcher` to choose the routes Shield checks. Leave out static files and images.
+- On Vercel, `proxy: "auto"` reads the client IP from `x-vercel-forwarded-for`.
+
+## What Shield sees in middleware
+
+Next.js runs middleware before the route, so Shield does not see your route's response status. Requests it lets through are reported without a status. Requests it blocks are reported with the ban.
+
+On Vercel and the Edge runtime, the SDK polls for bans every 10 seconds, and sends events with `waitUntil` so the response is not held up.
+
+## Check it works
+
+Send a few requests and open **Shield** › **Overview**. They show up within a few seconds.
