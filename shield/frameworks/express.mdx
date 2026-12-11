@@ -1,0 +1,64 @@
+---
+title: "Shield for Express"
+sidebarTitle: "Express"
+description: "Add Shield to an Express app, or any (req, res, next) stack on Node."
+---
+
+import EarlyAccess from "/snippets/shield-early-access.mdx";
+
+<EarlyAccess />
+
+## Install
+
+```bash
+npm install @superlog/shield
+```
+
+## Add the middleware
+
+```ts src/server.ts
+import express from "express";
+import { createShield } from "@superlog/shield/express";
+
+const shield = createShield({ key: process.env.SHIELD_KEY! });
+
+const app = express();
+
+app.use(express.json());
+app.use(sessionMiddleware); // sets req.user
+app.use(shield.middleware({
+  actor: (req) =>
+    req.user ? { email: req.user.email, attributes: { id: req.user.id } } : null,
+}));
+
+app.get("/api/me", (req, res) => res.json(req.user));
+```
+
+- Mount Shield before your routes.
+- Mount it after your body parser. Shield reads the body from `req.body` and never reads the request stream. Without a body parser in front, Shield sends no body.
+- Mount it after the middleware that sets the user, so `actor` can read it. See [Identify users](/shield/identify-users).
+
+## Client IP
+
+`proxy: "auto"` detects Vercel, Fly.io, and AWS (ECS and Lambda). On AWS behind an Application Load Balancer, it reads `x-forwarded-for`. Behind another proxy, name the header:
+
+```ts
+createShield({ key: process.env.SHIELD_KEY!, proxy: ["x-real-ip"] });
+```
+
+See [Client IP](/shield/what-gets-sent#client-ip).
+
+## Shut down cleanly
+
+Call `close()` before the process exits, so queued events are sent:
+
+```ts
+process.on("SIGTERM", async () => {
+  await shield.close();
+  process.exit(0);
+});
+```
+
+## Check it works
+
+Send a few requests and open **Shield** › **Overview**. They show up within a few seconds.

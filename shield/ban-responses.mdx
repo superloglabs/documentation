@@ -1,0 +1,84 @@
+---
+title: "Ban responses"
+description: "What a banned user gets back, and how to change it with onBan or your own check."
+---
+
+import EarlyAccess from "/snippets/shield-early-access.mdx";
+
+<EarlyAccess />
+
+## Default response
+
+A banned request gets a `403` with a JSON body:
+
+```json
+{
+  "error": "forbidden",
+  "message": "Access denied. Reference: SHD-K2Q7",
+  "reference": "SHD-K2Q7"
+}
+```
+
+The reference is unique to the ban. If a real user reaches out, search for it in **Users** to find the ban and lift it.
+
+## Custom response
+
+`onBan` replaces the default response. It gets the ban decision and the request.
+
+<CodeGroup>
+```ts Node
+createShield({
+  key: process.env.SHIELD_KEY!,
+  onBan: (decision, request) =>
+    new Response(
+      `<h1>Access blocked</h1><p>Contact support with reference ${decision.reference}.</p>`,
+      { status: 403, headers: { "content-type": "text/html" } },
+    ),
+});
+```
+
+```python Python
+def on_ban(decision, request):
+    body = f"<h1>Access blocked</h1><p>Contact support with reference {decision.reference}.</p>"
+    return (403, {"content-type": "text/html"}, body)
+
+Shield(os.environ["SHIELD_KEY"], on_ban=on_ban)
+```
+</CodeGroup>
+
+- In Node, return a `Response`. In Python, return a `(status, headers, body)` tuple. In Django, you can also return an `HttpResponse`.
+- Return nothing to send the default response.
+- If `onBan` throws, Shield sends the default response.
+- Shield adds the device cookie to your response when it needs to.
+
+The decision has these fields:
+
+| Field | Type | Description |
+|---|---|---|
+| `ban` | `true` | Always `true` in `onBan`. |
+| `id` | string | Ban ID. |
+| `reference` | string | Short reference to show the user, such as `SHD-K2Q7`. |
+| `message` | string | The ban message with the reference filled in. |
+| `until` | number | When the ban ends, in milliseconds since the Unix epoch. |
+
+## Check a request yourself
+
+To decide in your own code, call `shield` directly instead of using the middleware. It is synchronous, reads only memory, and never throws.
+
+```ts
+app.post("/api/export", async (c) => {
+  const user = c.get("user");
+  const decision = shield(c, user ? { email: user.email } : null);
+  if (decision.ban) {
+    const response = c.json({ error: "export_disabled" }, 403);
+    decision.report(response);
+    return response;
+  }
+  const response = await runExport(c);
+  decision.report(response);
+  return response;
+});
+```
+
+- `decision.report(response)` queues the request event with its status. Call it once per request. Calling it again does nothing.
+- If you call `shield` directly on a route the middleware already covers, the request is counted twice. Use one or the other per route.

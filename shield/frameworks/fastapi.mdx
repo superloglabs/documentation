@@ -1,0 +1,73 @@
+---
+title: "Shield for FastAPI"
+sidebarTitle: "FastAPI"
+description: "Add Shield to a FastAPI or Starlette app, or any ASGI app."
+---
+
+import EarlyAccess from "/snippets/shield-early-access.mdx";
+
+<EarlyAccess />
+
+## Install
+
+```bash
+pip install superlog-shield
+```
+
+Python 3.9 or later.
+
+## Add the middleware
+
+```python main.py
+import os
+from fastapi import FastAPI
+from starlette.middleware.authentication import AuthenticationMiddleware
+from superlog_shield.asgi import ShieldMiddleware
+
+def actor(scope):
+    user = scope.get("user")  # set by AuthenticationMiddleware
+    if user is None or not user.is_authenticated:
+        return None
+    return {"email": user.email, "attributes": {"id": user.id}}
+
+app = FastAPI()
+app.add_middleware(ShieldMiddleware, key=os.environ["SHIELD_KEY"], actor=actor)
+app.add_middleware(AuthenticationMiddleware, backend=MyAuthBackend())
+```
+
+- Starlette runs the middleware added last first. Add Shield before your authentication middleware, so authentication runs first and `actor` can read the user.
+- The `actor` hook gets the ASGI `scope` and returns a dict or `None`. It can be `async`. See [Identify users](/shield/identify-users).
+- Shield reads the first 8 KB of the body and replays it to your app, so your routes still get the full body.
+
+## Client IP
+
+`proxy="auto"` detects Cloudflare, Vercel, Fly.io, and AWS. Behind another proxy, name the header:
+
+```python
+app.add_middleware(ShieldMiddleware, key=os.environ["SHIELD_KEY"], proxy=["x-real-ip"])
+```
+
+See [Client IP](/shield/what-gets-sent#client-ip).
+
+## Shut down cleanly
+
+Create the `Shield` yourself to close it on shutdown, so queued events are sent:
+
+```python
+from contextlib import asynccontextmanager
+from superlog_shield import Shield
+
+shield = Shield(os.environ["SHIELD_KEY"])
+
+@asynccontextmanager
+async def lifespan(app):
+    yield
+    shield.close()
+
+app = FastAPI(lifespan=lifespan)
+app.add_middleware(ShieldMiddleware, shield=shield, actor=actor)
+```
+
+## Check it works
+
+Send a few requests and open **Shield** › **Overview**. They show up within a few seconds.

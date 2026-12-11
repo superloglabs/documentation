@@ -1,0 +1,88 @@
+---
+title: "Identify users"
+description: "Tell Shield who is signed in, so a ban follows the person across IPs, sessions, and devices."
+---
+
+import EarlyAccess from "/snippets/shield-early-access.mdx";
+
+<EarlyAccess />
+
+Shield works without knowing who is signed in. It then tells clients apart by IP, headers, cookies, and a device cookie. When you tell it the user, a ban holds when that person changes IP, signs in from another device, or creates a new session.
+
+## The `actor` hook
+
+Pass an `actor` hook to the middleware. It gets the request and returns the signed-in user, or `null` for an anonymous request.
+
+<CodeGroup>
+```ts Node
+shield.middleware({
+  actor: async (req) => {
+    const user = await getUser(req);
+    if (!user) return null;
+    return {
+      name: user.name,
+      email: user.email,
+      attributes: { id: user.id, plan: user.plan, orgId: user.orgId },
+    };
+  },
+});
+```
+
+```python Python
+def actor(request):
+    user = get_user(request)
+    if user is None:
+        return None
+    return {
+        "name": user.name,
+        "email": user.email,
+        "attributes": {"id": user.id, "plan": user.plan, "org_id": user.org_id},
+    }
+```
+</CodeGroup>
+
+| Field | Type | Use |
+|---|---|---|
+| `name` | string | Shown in **Users**. |
+| `email` | string | Shown in **Users**. Shield can ban on it. |
+| `attributes` | object | Anything you know about the user. Shield can ban on any field, including nested ones such as `attributes.org.id`. |
+
+- Put a stable user ID in `attributes`. Emails can change.
+- The hook runs on every request, so read the user from a cache or the session your auth middleware already loaded. Avoid a database query per request.
+- If the hook throws, Shield treats the request as anonymous and the request goes through.
+- What the hook returns is sent to Shield as is. It is not masked. Leave out anything you don't want Superlog to store.
+
+What the hook receives depends on the framework:
+
+| Framework | Argument |
+|---|---|
+| Hono | Hono `Context` |
+| Express | Express `req` |
+| Next.js | `NextRequest` |
+| FastAPI, Starlette | ASGI `scope` |
+| Flask, WSGI | WSGI `environ` |
+| Django | `HttpRequest` |
+
+## What Shield does with it
+
+- **Bans follow the user.** When Shield bans a signed-in user, the ban matches their user fields. It holds on any IP and any device.
+- **Anonymous requests are linked to users.** When an anonymous client signs in, Shield links its earlier requests to that user, through the device cookie and session.
+- **IP bans skip signed-in users.** A ban on an IP or a set of headers applies only to anonymous requests. A real customer on the same office or mobile network as an abuser is not blocked.
+- **Shared devices are flagged.** When two accounts are used on one device, Shield links them in **Users** and flags the second account. It does not merge them, since two people can share a computer.
+
+## Request attributes
+
+The `attributes` hook adds data about the request, such as the API key ID or tenant. It is sent with the event and shown in the request drawer.
+
+```ts
+shield.middleware({
+  actor: (req) => /* ... */,
+  attributes: (req) => ({ apiKeyId: req.header("x-api-key-id") ?? null }),
+});
+```
+
+## Device cookie
+
+Shield sets an `HttpOnly` cookie named `__shield_d` that lasts a year. It holds a random value signed by Shield. It lets Shield recognize a browser across IP changes and before sign-in.
+
+To turn it off, set `deviceCookie: false` (`device_cookie=False` in Python).

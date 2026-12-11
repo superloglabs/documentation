@@ -203,6 +203,44 @@
         ]
       },
       {
+        "tab": "Shield",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "shield/overview",
+              "shield/quickstart"
+            ]
+          },
+          {
+            "group": "Frameworks",
+            "pages": [
+              "shield/frameworks/hono",
+              "shield/frameworks/express",
+              "shield/frameworks/nextjs",
+              "shield/frameworks/fastapi",
+              "shield/frameworks/flask",
+              "shield/frameworks/django"
+            ]
+          },
+          {
+            "group": "Configure",
+            "pages": [
+              "shield/identify-users",
+              "shield/what-gets-sent",
+              "shield/modes-and-allow-rules",
+              "shield/ban-responses"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "shield/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "API reference",
         "groups": [
           {

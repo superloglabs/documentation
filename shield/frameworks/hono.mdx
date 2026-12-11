@@ -1,0 +1,58 @@
+---
+title: "Shield for Hono"
+sidebarTitle: "Hono"
+description: "Add Shield to a Hono app on Node, Bun, Deno, or Cloudflare Workers."
+---
+
+import EarlyAccess from "/snippets/shield-early-access.mdx";
+
+<EarlyAccess />
+
+## Install
+
+```bash
+npm install @superlog/shield
+```
+
+## Add the middleware
+
+```ts src/server.ts
+import { Hono } from "hono";
+import { createShield } from "@superlog/shield/hono";
+
+const shield = createShield({ key: process.env.SHIELD_KEY! });
+
+const app = new Hono();
+
+app.use("*", authMiddleware); // sets c.get("user")
+app.use("*", shield.middleware({
+  actor: (c) => {
+    const user = c.get("user");
+    return user ? { email: user.email, attributes: { id: user.id, plan: user.plan } } : null;
+  },
+}));
+
+app.get("/api/me", (c) => c.json(c.get("user")));
+```
+
+- Mount Shield before your routes and after the middleware that loads the session, so `actor` can read the user.
+- Without a session middleware, look up the session inside `actor`. It can be `async`.
+- The `actor` hook gets the Hono `Context`. Return `null` for anonymous requests. See [Identify users](/shield/identify-users).
+
+## Client IP
+
+`proxy: "auto"` detects Cloudflare, Vercel, Fly.io, and AWS. Behind another proxy or load balancer, name the header that carries the client IP:
+
+```ts
+createShield({ key: process.env.SHIELD_KEY!, proxy: ["x-real-ip"] });
+```
+
+See [Client IP](/shield/what-gets-sent#client-ip).
+
+## Serverless
+
+On Cloudflare Workers, Vercel, AWS Lambda, Netlify, and edge runtimes, the SDK polls for bans every 10 seconds instead of keeping a stream open. Everywhere else it keeps a stream open and gets bans within seconds.
+
+## Check it works
+
+Send a few requests and open **Shield** › **Overview**. They show up within a few seconds.

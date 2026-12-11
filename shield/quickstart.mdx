@@ -1,0 +1,42 @@
+---
+title: "Shield quickstart"
+sidebarTitle: "Quickstart"
+description: "Create a Shield key, add the middleware to your API, and see who Shield would block."
+---
+
+import EarlyAccess from "/snippets/shield-early-access.mdx";
+
+<EarlyAccess />
+
+<Steps>
+  <Step title="Create a key">
+    In Superlog, open **Shield** › **Setup** and create a key. It starts with `shk_live_`. Store it as `SHIELD_KEY` in your server's environment. Keep it out of the browser and out of git.
+
+    **Setup** also has a **Copy prompt** button. Paste the prompt into Claude Code, Cursor, or Codex, and it adds the middleware for you.
+  </Step>
+  <Step title="Add the middleware">
+    Install the SDK and mount the middleware before your routes. Pick your framework:
+
+    <CardGroup cols={3}>
+      <Card title="Hono" href="/shield/frameworks/hono" />
+      <Card title="Express" href="/shield/frameworks/express" />
+      <Card title="Next.js" href="/shield/frameworks/nextjs" />
+      <Card title="FastAPI" href="/shield/frameworks/fastapi" />
+      <Card title="Flask" href="/shield/frameworks/flask" />
+      <Card title="Django" href="/shield/frameworks/django" />
+    </CardGroup>
+
+    Add an `actor` hook that returns the signed-in user, so a ban follows the person. See [Identify users](/shield/identify-users).
+  </Step>
+  <Step title="Start in Watch">
+    In **Setup**, set **When Shield spots abuse** to **Watch only**. Shield then lists who it would block and blocks nobody. See [Watch and Block](/shield/modes-and-allow-rules).
+  </Step>
+  <Step title="Check that events arrive">
+    Deploy, or run the app locally, and send a few requests. Open **Shield** › **Overview**. Requests show up within a few seconds.
+
+    If every request shows the same IP, set `proxy` for your hosting. See [Troubleshooting](/shield/troubleshooting).
+  </Step>
+  <Step title="Switch to Block">
+    Open **Users** and check who Shield would have blocked and why. When the list looks right, set **When Shield spots abuse** to **Block**.
+  </Step>
+</Steps>
