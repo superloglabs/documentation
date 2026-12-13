@@ -1,0 +1,21 @@
+Return `null` for anonymous requests. For a signed-in user, return any of these fields:
+
+| Field | Type | Use |
+|---|---|---|
+| `name` | string | Shown in **Users**. |
+| `email` | string | Shown in **Users**. Shield can ban on it. |
+| `attributes` | object | Anything you know about the user, such as their ID, plan, or organization. Shield can ban on any field, including nested ones such as `attributes.org.id`. |
+
+- Put a stable user ID in `attributes`. Emails can change.
+- The hook runs on every request. Read the user your auth middleware already loaded, or from a cache. Avoid a database query per request.
+- If the hook throws, the request counts as anonymous and goes through.
+- What the hook returns is sent to Shield as is. It is not masked. Leave out anything you don't want Superlog to store.
+
+What Shield does with the user:
+
+- **Bans follow the user.** A ban on a signed-in user holds on any IP and any device.
+- **Earlier anonymous requests are linked.** When a client signs in, Shield links its earlier requests to that user through the device cookie and session.
+- **IP bans skip signed-in users.** A ban on an IP or a set of headers applies only to anonymous requests, so a customer on the same network as an abuser is not blocked.
+- **Shared devices are flagged.** When two accounts are used on one device, Shield links them in **Users** and flags the second one. It does not merge them, since two people can share a computer.
+
+An optional `attributes` hook takes the same argument and adds data about the request, such as an API key ID or tenant. It is sent with the event and shown in the request drawer.

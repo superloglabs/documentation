@@ -5,6 +5,7 @@ description: "Add Shield to an Express app, or any (req, res, next) stack on Nod
 ---
 
 import EarlyAccess from "/snippets/shield-early-access.mdx";
+import ReportUsers from "/snippets/shield-report-users.mdx";
 
 <EarlyAccess />
 
@@ -25,7 +26,7 @@ const shield = createShield({ key: process.env.SHIELD_KEY! });
 const app = express();
 
 app.use(express.json());
-app.use(sessionMiddleware); // sets req.user
+app.use(sessionMiddleware); // your session or Passport setup, sets req.user
 app.use(shield.middleware({
   actor: (req) =>
     req.user ? { email: req.user.email, attributes: { id: req.user.id } } : null,
@@ -36,7 +37,23 @@ app.get("/api/me", (req, res) => res.json(req.user));
 
 - Mount Shield before your routes.
 - Mount it after your body parser. Shield reads the body from `req.body` and never reads the request stream. Without a body parser in front, Shield sends no body.
-- Mount it after the middleware that sets the user, so `actor` can read it. See [Identify users](/shield/identify-users).
+
+## Report signed-in users
+
+The `actor` hook tells Shield who made the request, so a ban follows the person across IPs, sessions, and devices. In Express it gets `req`, and it can be `async`.
+
+Mount Shield after the middleware that sets `req.user`, such as Passport or `express-session`, so the hook can read it. With API keys, look the key's owner up in the hook:
+
+```ts
+app.use(shield.middleware({
+  actor: async (req) => {
+    const owner = await apiKeys.ownerOf(req.get("x-api-key")); // your cached lookup
+    return owner ? { email: owner.email, attributes: { id: owner.id, keyId: owner.keyId } } : null;
+  },
+}));
+```
+
+<ReportUsers />
 
 ## Client IP
 

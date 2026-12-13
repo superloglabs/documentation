@@ -5,6 +5,7 @@ description: "Add Shield to a FastAPI or Starlette app, or any ASGI app."
 ---
 
 import EarlyAccess from "/snippets/shield-early-access.mdx";
+import ReportUsers from "/snippets/shield-report-users.mdx";
 
 <EarlyAccess />
 
@@ -35,9 +36,24 @@ app.add_middleware(ShieldMiddleware, key=os.environ["SHIELD_KEY"], actor=actor)
 app.add_middleware(AuthenticationMiddleware, backend=MyAuthBackend())
 ```
 
-- Starlette runs the middleware added last first. Add Shield before your authentication middleware, so authentication runs first and `actor` can read the user.
-- The `actor` hook gets the ASGI `scope` and returns a dict or `None`. It can be `async`. See [Identify users](/shield/identify-users).
-- Shield reads the first 8 KB of the body and replays it to your app, so your routes still get the full body.
+Shield reads the first 8 KB of the body and replays it to your app, so your routes still get the full body.
+
+## Report signed-in users
+
+The `actor` hook tells Shield who made the request, so a ban follows the person across IPs, sessions, and devices. In FastAPI and Starlette it gets the ASGI `scope` and returns a dict or `None`. It can be `async`.
+
+- Starlette runs the middleware added last first. Add Shield before `AuthenticationMiddleware`, so authentication runs first and `scope["user"]` is set when the hook runs.
+- FastAPI dependencies such as `Depends(get_current_user)` run after middleware, so the hook can't use them. Without `AuthenticationMiddleware`, read the token from the headers in the hook:
+
+```python
+async def actor(scope):
+    headers = dict(scope["headers"])
+    token = headers.get(b"authorization", b"").decode().removeprefix("Bearer ")
+    user = await users.from_token(token) if token else None  # your cached lookup
+    return {"email": user.email, "attributes": {"id": user.id}} if user else None
+```
+
+<ReportUsers />
 
 ## Client IP
 

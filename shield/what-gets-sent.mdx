@@ -24,7 +24,7 @@ For each request, the SDK sends one event to Shield. Values are masked to their 
 | Other headers | Masked. |
 | Body | The first 8 KB, masked. JSON, form, GraphQL, and `text/*` only. |
 | Response | Status, size, and latency. |
-| User | What your [`actor` hook](/shield/identify-users) returns, as is. |
+| User | What your `actor` hook returns, as is. See your [framework guide](/shield/quickstart). |
 
 Safe headers are sent raw: `host`, `user-agent`, `accept`, `accept-language`, `accept-encoding`, `content-type`, `content-length`, `origin`, `referer`, `cache-control`, `connection`, `pragma`, `dnt`, `te`, `upgrade-insecure-requests`, `priority`, `x-requested-with`, and every `sec-fetch-*` and `sec-ch-ua*` header.
 
@@ -54,6 +54,12 @@ Cookies and the `Authorization` header are hashed with HMAC-SHA256 and a key uni
 ## Redaction
 
 A query parameter, form field, or JSON key whose name contains `password`, `passwd`, `secret`, `token`, `otp`, `card`, `cvv`, `cvc`, `iban`, or `ssn` is sent as `[redacted:<length>]`. Redaction applies in every mode, including `full`.
+
+## Device cookie
+
+Shield sets an `HttpOnly` cookie named `__shield_d` that lasts a year. It holds a random value signed with your workspace key. It lets Shield recognize a browser across IP changes and before sign-in.
+
+To turn it off, set `deviceCookie: false` (`device_cookie=False` in Python).
 
 ## Change what is captured
 

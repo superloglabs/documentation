@@ -5,6 +5,7 @@ description: "Add Shield to a Hono app on Node, Bun, Deno, or Cloudflare Workers
 ---
 
 import EarlyAccess from "/snippets/shield-early-access.mdx";
+import ReportUsers from "/snippets/shield-report-users.mdx";
 
 <EarlyAccess />
 
@@ -24,7 +25,7 @@ const shield = createShield({ key: process.env.SHIELD_KEY! });
 
 const app = new Hono();
 
-app.use("*", authMiddleware); // sets c.get("user")
+app.use("*", authMiddleware); // your session middleware, sets c.get("user")
 app.use("*", shield.middleware({
   actor: (c) => {
     const user = c.get("user");
@@ -35,9 +36,24 @@ app.use("*", shield.middleware({
 app.get("/api/me", (c) => c.json(c.get("user")));
 ```
 
-- Mount Shield before your routes and after the middleware that loads the session, so `actor` can read the user.
-- Without a session middleware, look up the session inside `actor`. It can be `async`.
-- The `actor` hook gets the Hono `Context`. Return `null` for anonymous requests. See [Identify users](/shield/identify-users).
+Mount Shield before your routes and after the middleware that loads the session.
+
+## Report signed-in users
+
+The `actor` hook tells Shield who made the request, so a ban follows the person across IPs, sessions, and devices. In Hono it gets the `Context`, and it can be `async`.
+
+Without a session middleware in front, look the session up inside the hook. For example, with Better Auth:
+
+```ts
+app.use("*", shield.middleware({
+  actor: async (c) => {
+    const session = await auth.api.getSession({ headers: c.req.raw.headers });
+    return session ? { email: session.user.email, attributes: { id: session.user.id } } : null;
+  },
+}));
+```
+
+<ReportUsers />
 
 ## Client IP
 

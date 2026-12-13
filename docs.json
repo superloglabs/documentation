@@ -226,7 +226,6 @@
           {
             "group": "Configure",
             "pages": [
-              "shield/identify-users",
               "shield/what-gets-sent",
               "shield/modes-and-allow-rules",
               "shield/ban-responses"
@@ -481,6 +480,10 @@
     {
       "source": "/integrations/dash0",
       "destination": "/integrations/overview"
+    },
+    {
+      "source": "/shield/identify-users",
+      "destination": "/shield/quickstart"
     }
   ],
   "footer": {
