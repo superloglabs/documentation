@@ -6,8 +6,6 @@ description: "Fix missing events, wrong IPs, and requests that are blocked or no
 
 import EarlyAccess from "/snippets/shield-early-access.mdx";
 
-<EarlyAccess />
-
 <AccordionGroup>
   <Accordion title="No requests show up">
     - Check that `SHIELD_KEY` is set where the app runs, and that it starts with `shk_live_`. With a wrong key, the SDK logs one error and stops sending.
