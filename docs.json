@@ -120,7 +120,8 @@
             "pages": [
               "overview",
               "guides/instrument-your-app",
-              "guides/browser"
+              "guides/browser",
+              "telemetry/pricing"
             ]
           },
           {
