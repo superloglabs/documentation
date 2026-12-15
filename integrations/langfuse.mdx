@@ -28,7 +28,7 @@ Each key pair belongs to one Langfuse project. Connect each project separately.
 
 ## How findings use Langfuse
 
-- **Sweeps.** If none of your telemetry reaches Superlog, Superlog checks Langfuse observations and scores every 15 minutes for new problems. See [How findings work](/signal/how-it-works#where-problems-come-from).
+- **Periodic queries.** Signal periodically queries Langfuse observations and scores to identify anomalies. See [How Signal works](/signal/how-it-works#what-inputs-does-signal-look-at).
 - **Investigations.** Superlog reads LLM traces and scores for evidence while it investigates any problem.
 
 ## Access

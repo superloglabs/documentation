@@ -22,11 +22,11 @@ Depending on the tool, you approve access on the provider's site, paste an API k
 | Integration | Findings source | Investigation context | Automations |
 |---|---|---|---|
 | [Sentry](/integrations/sentry) | Yes | Yes | Trigger, connector |
-| [Datadog](/integrations/datadog) | Sweeps | Yes | Connector, Slack alerts |
-| [Grafana](/integrations/grafana) | Sweeps | Yes | Connector, Slack alerts |
-| [PostHog](/integrations/posthog) | Error logs, sweeps | Yes | Connector, Slack alerts |
-| [Axiom](/integrations/axiom) | Sweeps | Yes | Trigger, connector |
-| [Honeycomb](/integrations/honeycomb) | Sweeps | Yes | Trigger, connector |
+| [Datadog](/integrations/datadog) | Periodic queries | Yes | Connector, Slack alerts |
+| [Grafana](/integrations/grafana) | Periodic queries | Yes | Connector, Slack alerts |
+| [PostHog](/integrations/posthog) | Error logs, periodic queries | Yes | Connector, Slack alerts |
+| [Axiom](/integrations/axiom) | Periodic queries | Yes | Trigger, connector |
+| [Honeycomb](/integrations/honeycomb) | Periodic queries | Yes | Trigger, connector |
 | [SigNoz](/integrations/signoz) | — | — | Trigger, connector |
 | [Better Stack](/integrations/better-stack) | — | — | Trigger, connector |
 | [ClickStack](/integrations/clickstack) | — | Yes | — |
@@ -48,8 +48,8 @@ Depending on the tool, you approve access on the provider's site, paste an API k
 |---|---|---|---|
 | [Supabase](/integrations/supabase) | — | Yes | Connector |
 | [Upstash](/integrations/upstash) | — | Yes | — |
-| [Langfuse](/integrations/langfuse) | Sweeps | Yes | — |
-| [Braintrust](/integrations/braintrust) | Sweeps | Yes | — |
+| [Langfuse](/integrations/langfuse) | Periodic queries | Yes | — |
+| [Braintrust](/integrations/braintrust) | Periodic queries | Yes | — |
 
 ### Code and collaboration
 
@@ -63,7 +63,7 @@ Depending on the tool, you approve access on the provider's site, paste an API k
 | [DevRev](/integrations/devrev) | New tickets start automations. |
 | [Custom MCP](/integrations/custom-mcp) | Tools from your own MCP server for automations and tag mode. |
 
-"Sweeps" means Superlog checks the tool on a schedule only when none of your telemetry reaches Superlog. See [How findings work](/signal/how-it-works#where-problems-come-from).
+"Periodic queries" means Signal queries the tool on a schedule to identify anomalies. See [How Signal works](/signal/how-it-works#what-inputs-does-signal-look-at).
 
 "Slack alerts" means the tool posts alerts to a Slack channel, and a Slack **New message in channel** trigger on that channel starts the automation.
 

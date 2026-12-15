@@ -40,8 +40,8 @@
             "group": "Get started",
             "pages": [
               "signal/overview",
-              "signal/quickstart",
-              "signal/how-it-works"
+              "signal/how-it-works",
+              "signal/quickstart"
             ]
           },
           {

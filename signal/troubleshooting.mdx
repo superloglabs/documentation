@@ -17,7 +17,7 @@ Signal posts only problems that stop real users and that nobody is tracking yet.
     - **OpenTelemetry.** Its page lists each service as data arrives. No services means no data.
     - **Railway.** Choose the environments to read on the Railway source. Without one, no logs arrive.
     - **Render.** Choose the services or workspaces to read.
-    - **Datadog, Grafana, Axiom, Honeycomb, Langfuse, Braintrust.** These are swept only when no telemetry reaches Superlog. See [Sources](/signal/sources).
+    - **Datadog, Grafana, Axiom, Honeycomb, Langfuse, Braintrust.** Signal periodically queries these to identify anomalies. See [Sources](/signal/sources).
   </Step>
   <Step title="Findings are below the minimum severity">
     Findings below **Post findings from** are kept on the **Findings** page but not posted. Lower the severity in **Setup → General** to post them.
@@ -29,7 +29,7 @@ Signal posts only problems that stop real users and that nobody is tracking yet.
 
 ## Signal missed a problem
 
-- **It was already known.** Signal skips a problem when a Superlog alert is firing for it, a Linear or Jira issue tracks it, a GitHub issue or pull request reports it, or your team discussed it in a scanned Slack channel. See [How findings work](/signal/how-it-works#problems-you-already-know-about).
+- **It was already known.** Signal skips a problem when a Superlog alert is firing for it, a Linear or Jira issue tracks it, a GitHub issue or pull request reports it, or your team discussed it in a scanned Slack channel. See [How Signal works](/signal/how-it-works#problems-you-already-know-about).
 - **It was dismissed earlier.** A dismissed problem is skipped for the cooldown in **Look again at dismissed problems**. It comes back sooner if it regresses, or if its hourly count reaches three times the count at dismissal and at least 10 an hour.
 - **It looked internal.** Errors from staging, test scripts, or only internal staff are dismissed. If a service or environment matters, say so in **Notes for Signal**.
 - **It was logged as a warning.** Signal reads error-level logs. If your services log real failures as warnings, [contact us](https://cal.com/superlog/yc) to include warnings.

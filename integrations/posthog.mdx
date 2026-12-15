@@ -34,7 +34,7 @@ In **Integrations**, **Add** on PostHog asks for the access automations get:
 ## How findings use PostHog
 
 - **Error logs.** Every minute, Superlog reads the `error` and `fatal` log lines of the projects you chose. They become error issues, and Superlog investigates new and regressed ones. Lower levels stay in PostHog for investigations to read.
-- **Sweeps.** If you chose no project, or your projects send no logs, and no other telemetry reaches Superlog, Superlog sweeps PostHog error tracking and logs every 15 minutes. See [How findings work](/signal/how-it-works#where-problems-come-from).
+- **Periodic queries.** Signal periodically queries PostHog error tracking and logs to identify anomalies. See [How Signal works](/signal/how-it-works#what-inputs-does-signal-look-at).
 - **Investigations.** Superlog reads events and replays to count the customers a problem affects.
 
 ## Automations
@@ -44,4 +44,4 @@ Send PostHog alerts to a Slack channel. Then add a Slack **New message in channe
 ## Limits
 
 - A chosen project counts as sending while it has any log line in the last 10 minutes.
-- Error logs need PostHog logs. Error tracking alone is read only by sweeps and investigations.
+- Error logs need PostHog logs. Error tracking alone is read only by periodic queries and investigations.

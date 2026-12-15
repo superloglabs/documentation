@@ -23,5 +23,5 @@ Signal reads your Braintrust LLM logs, traces, scores, and experiments. It never
 
 ## How findings use Braintrust
 
-- **Sweeps.** If none of your telemetry reaches Superlog, Signal checks Braintrust every 15 minutes. It looks for log spans with errors, and for latency or scores that changed from the hour before. See [How findings work](/signal/how-it-works#where-problems-come-from).
+- **Periodic queries.** Signal periodically queries Braintrust to identify anomalies: log spans with errors, and latency or scores that changed from the hour before. See [How Signal works](/signal/how-it-works#what-inputs-does-signal-look-at).
 - **Investigations.** Signal queries Braintrust for evidence and impact while it investigates any problem.

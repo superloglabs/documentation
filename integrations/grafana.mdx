@@ -42,9 +42,9 @@ Open **Setup → Sources**, click **Add source**, and choose **Grafana**. Or, in
 
 ## How findings use Grafana
 
-- **Sweeps.** If none of your telemetry reaches Superlog, Superlog checks Grafana every 15 minutes for new problems. It looks at firing alerts first, then logs, traces, and metrics. See [How findings work](/signal/how-it-works#where-problems-come-from).
+- **Periodic queries.** Signal periodically queries Grafana to identify anomalies in alerts, logs, traces, and metrics. See [How Signal works](/signal/how-it-works#what-inputs-does-signal-look-at).
 - **Investigations.** Superlog queries Grafana for evidence and impact while it investigates any problem.
-- **Known problems.** A problem that a firing Grafana alert already covers is not raised by a sweep.
+- **Known problems.** A problem that a firing Grafana alert already covers is not raised.
 
 ## Automations
 

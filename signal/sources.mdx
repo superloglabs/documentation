@@ -7,10 +7,10 @@ description: "Which tools Signal finds problems in, which it reads during invest
 Signal uses each connected tool in one or more of three ways:
 
 - **Finds problems.** Signal watches this tool's data for new and growing errors.
-- **Sweeps.** Signal checks this tool every 15 minutes, but only when none of your telemetry reaches Superlog.
+- **Periodic queries.** Signal periodically queries this tool to identify anomalies.
 - **Investigation context.** Signal reads this tool while it investigates a problem.
 
-Connect sources in [setup](/signal/quickstart), or later in **Setup → Sources**. Every connection is read-only for Signal. See [How findings work](/signal/how-it-works#where-problems-come-from).
+Connect sources in [setup](/signal/quickstart), or later in **Setup → Sources**. Every connection is read-only for Signal. See [How Signal works](/signal/how-it-works#what-inputs-does-signal-look-at).
 
 ## Telemetry
 
@@ -18,13 +18,13 @@ Connect sources in [setup](/signal/quickstart), or later in **Setup → Sources*
 |---|---|---|
 | OpenTelemetry | Error issues from logs and traces sent to Superlog. See [Instrument your app](/guides/instrument-your-app). | Yes |
 | [Sentry](/integrations/sentry) | New, regressed, and escalating issues, every minute | Yes |
-| [Datadog](/integrations/datadog) | Sweeps | Yes |
-| [Grafana](/integrations/grafana) | Sweeps | Yes |
-| [Axiom](/integrations/axiom) | Sweeps | Yes |
-| [Honeycomb](/integrations/honeycomb) | Sweeps | Yes |
-| [PostHog](/integrations/posthog) | Error logs, and sweeps | Yes |
-| [Langfuse](/integrations/langfuse) | Sweeps | Yes |
-| [Braintrust](/integrations/braintrust) | Sweeps | Yes |
+| [Datadog](/integrations/datadog) | Periodic queries | Yes |
+| [Grafana](/integrations/grafana) | Periodic queries | Yes |
+| [Axiom](/integrations/axiom) | Periodic queries | Yes |
+| [Honeycomb](/integrations/honeycomb) | Periodic queries | Yes |
+| [PostHog](/integrations/posthog) | Error logs, and periodic queries | Yes |
+| [Langfuse](/integrations/langfuse) | Periodic queries | Yes |
+| [Braintrust](/integrations/braintrust) | Periodic queries | Yes |
 
 ## Cloud and hosting
 
