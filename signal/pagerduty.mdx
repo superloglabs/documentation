@@ -1,0 +1,48 @@
+---
+title: "PagerDuty"
+description: "Page your on-call team in PagerDuty when Signal posts a severe finding."
+---
+
+Signal can page a PagerDuty service for each finding it posts, for the severities you choose. Acknowledge and resolve the incident in PagerDuty.
+
+## Connect PagerDuty
+
+<Steps>
+  <Step title="Add an Events API V2 integration">
+    In PagerDuty, open **Services → Service Directory** and choose the service your on-call team is paged on. On its **Integrations** tab, click **Add another integration**, choose **Events API V2**, then click **Add**.
+
+    This needs the Admin, Global Admin, or Account Owner role, or Manager on the service's team. See [PagerDuty's guide](https://docs.pagerduty.com/incident-management/services/services-and-integrations).
+  </Step>
+  <Step title="Paste the integration key">
+    Copy the 32-character **Integration Key** shown next to the new integration. In Signal, open **Setup → Notifications → PagerDuty**, paste the key, and click **Connect PagerDuty**.
+
+    Signal checks the key without paging anyone, then stores it encrypted. Anyone with the key can page the service.
+  </Step>
+  <Step title="Send a test page">
+    Click **Send test page**. PagerDuty opens an incident named **[TEST] Superlog Signal test page**. Resolve it in PagerDuty.
+  </Step>
+</Steps>
+
+## Choose what pages
+
+Under **Page for**, check the severities that page. SEV-1 is checked by default. Nothing pages while no severity is checked.
+
+Signal maps its severities to PagerDuty's, so your service's urgency rules can treat them differently:
+
+| Signal | PagerDuty |
+|---|---|
+| SEV-1 | critical |
+| SEV-2 | error |
+| SEV-3 | warning |
+
+Only findings Signal posts page. Findings below the **Post findings from** severity never page.
+
+## The incident
+
+The incident's summary is the finding's title. Its details hold the root cause, impact, and suggested fix, with a link to the finding's page. Each finding opens at most one incident, even when a page is retried.
+
+EU PagerDuty accounts work with the same key. PagerDuty routes the events to its EU region.
+
+## When PagerDuty refuses a page
+
+If PagerDuty refuses a page, for example because the integration was deleted, **Setup → Notifications** shows the date and PagerDuty's reason. Click **Replace key** and paste a new integration key. To stop paging, click **Remove**.

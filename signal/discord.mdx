@@ -1,0 +1,40 @@
+---
+title: "Discord"
+description: "Signal posts each finding to a Discord channel through a webhook."
+---
+
+Signal can post findings to a Discord channel instead of, or as well as, Slack. It posts through a channel webhook. Discord messages have no buttons, so feedback, Jira, and coding agents are on each finding's page.
+
+## Connect Discord
+
+<Steps>
+  <Step title="Create a webhook">
+    In Discord, open the channel's settings, then **Integrations**, then **Webhooks**. Create a webhook and copy its URL.
+  </Step>
+  <Step title="Paste it in Signal">
+    In [setup](/signal/quickstart), choose **Discord** on the **Where should Signal post findings?** step. Or open **Setup → Notifications → Discord**. Paste the URL and click **Connect Discord**.
+
+    Signal posts a short test message to check the URL, then stores it encrypted.
+  </Step>
+</Steps>
+
+## The message
+
+Each finding is posted as **New incident**, with an embed that holds:
+
+- The severity and title, linked to the finding's page.
+- A one-line summary of who is affected.
+- The root cause, the impact, and the suggested fix.
+- The service, the Jira issue once there is one, and a link to the finding.
+
+## Slack and Discord together
+
+With both connected, Signal posts each finding to Slack and sends one copy to Discord. A Discord copy that fails is not retried.
+
+To replace the webhook, click **Replace URL**. To stop posting to Discord, click **Remove**. You cannot remove the last place findings go.
+
+## When Discord refuses a post
+
+If the webhook is deleted or its URL changes, Discord refuses the post. Workspace owners and admins get one email, and **Setup → Notifications** shows a warning. Create a new webhook and paste its URL. See [Troubleshooting](/signal/troubleshooting#slack-or-discord-refuses-posts).
+
+The [Discord integration](/integrations/discord) is separate. It lets people start automations with the `/automate` command.

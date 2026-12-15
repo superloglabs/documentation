@@ -1,0 +1,29 @@
+---
+title: "Email"
+description: "Which Signal emails workspace members get, and how to turn them on or off."
+---
+
+Signal emails findings, a weekly digest, and delivery problems. Every email has an unsubscribe link for its kind of email.
+
+## Finding emails
+
+By default, workspace owners and admins get an email for each SEV-1 and SEV-2 finding Signal posts.
+
+Turn on **Email every finding** under **Setup → Notifications → Email** to email every posted finding to every workspace member. Choosing **Email** on the **Where should Signal post findings?** step of [setup](/signal/quickstart) turns it on.
+
+Each email has the severity, title, summary, impact, root cause, service, and when the finding was found, with a button to open it. Text the model wrote is sent as plain text, with links removed.
+
+Findings below the **Post findings from** severity are not emailed.
+
+## Other emails
+
+These go to workspace owners and admins:
+
+| Email | When |
+|---|---|
+| Weekly digest | Mondays from 09:00 UTC, for the week before: how many investigations ran, the findings found, and older findings still open. Skipped in weeks with no investigations. |
+| Delivery problem | Once, when Slack or Discord starts refusing Signal's posts. It says why and how to fix it. See [Troubleshooting](/signal/troubleshooting#slack-or-discord-refuses-posts). |
+
+## Unsubscribe
+
+Each email's footer says why you got it and links to unsubscribe from that kind of email: finding emails, the digest, or delivery emails. Unsubscribing affects only you.

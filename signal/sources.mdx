@@ -1,0 +1,50 @@
+---
+title: "Sources"
+sidebarTitle: "Overview"
+description: "Which tools Signal finds problems in, which it reads during investigations, and which tell it a problem is already known."
+---
+
+Signal uses each connected tool in one or more of three ways:
+
+- **Finds problems.** Signal watches this tool's data for new and growing errors.
+- **Sweeps.** Signal checks this tool every 15 minutes, but only when none of your telemetry reaches Superlog.
+- **Investigation context.** Signal reads this tool while it investigates a problem.
+
+Connect sources in [setup](/signal/quickstart), or later in **Setup → Sources**. Every connection is read-only for Signal. See [How findings work](/signal/how-it-works#where-problems-come-from).
+
+## Telemetry
+
+| Source | Finds problems | Investigation context |
+|---|---|---|
+| OpenTelemetry | Error issues from logs and traces sent to Superlog. See [Instrument your app](/guides/instrument-your-app). | Yes |
+| [Sentry](/integrations/sentry) | New, regressed, and escalating issues, every minute | Yes |
+| [Datadog](/integrations/datadog) | Sweeps | Yes |
+| [Grafana](/integrations/grafana) | Sweeps | Yes |
+| [Axiom](/integrations/axiom) | Sweeps | Yes |
+| [Honeycomb](/integrations/honeycomb) | Sweeps | Yes |
+| [PostHog](/integrations/posthog) | Error logs, and sweeps | Yes |
+| [Langfuse](/integrations/langfuse) | Sweeps | Yes |
+| [Braintrust](/integrations/braintrust) | Sweeps | Yes |
+
+## Cloud and hosting
+
+| Source | Finds problems | Investigation context |
+|---|---|---|
+| [AWS CloudWatch](/integrations/aws) | CloudWatch error logs | Yes |
+| [Google Cloud](/integrations/google-cloud) | Cloud Logging errors | Yes |
+| [Vercel](/integrations/vercel) | Errors from log drains | Yes |
+| [Railway](/integrations/railway) | Errors in runtime logs | Yes |
+| [Render](/integrations/render) | Errors in service logs | Yes |
+
+## Code and context
+
+| Source | What Signal does with it |
+|---|---|
+| [GitHub](/integrations/github) | Reads the repositories you select to find the cause. Skips problems an issue or pull request already reports or fixes. |
+| [Linear](/integrations/linear) | Skips problems a Linear issue already tracks. |
+| [Jira](/signal/jira) | Skips problems a Jira issue already tracks. Files findings as issues. |
+| [Slack](/signal/slack#skip-problems-discussed-in-slack) | Skips problems your team discussed in the channels you choose. |
+
+## Manage a source
+
+In **Setup → Sources**, click **Manage** on a source to see what it reads, choose what it sends to Superlog, reconnect it, or disconnect it. Disconnecting stops new reads. Past findings stay.

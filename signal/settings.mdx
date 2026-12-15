@@ -1,0 +1,42 @@
+---
+title: "Signal settings"
+sidebarTitle: "Settings"
+description: "Turn Signal on or off, choose which findings are posted, limit investigations, and change sources, notifications, data retention, and your plan."
+---
+
+Open **Setup** in the sidebar. Settings are in four sections. Changes save as you make them.
+
+## General
+
+| Setting | What it does |
+|---|---|
+| **Investigate and post findings** | Turns Signal on or off. Turning it off keeps your setup and past findings. Turning it on needs a plan. |
+| **Post findings from** | **SEV-1**, **SEV-2 and up**, or **All**. Lower severities are kept on the **Findings** page and do not count toward your plan. |
+| **Investigations per day** | A daily ceiling on investigations: 10, 25, 50, or up to the most your workspace allows. |
+| **Look again at dismissed problems** | After 6 hours, 1 day, 3 days, or 7 days. Signal looks sooner if the problem regresses, or if its hourly count reaches three times the count at dismissal and at least 10 an hour. |
+| **Skip these services** | Signal does not investigate errors from these services. End a name with `*` to match a prefix, such as `staging-*`. Up to 50. |
+| **Notes for Signal** | Up to 2,000 characters that Signal reads before every investigation. Tell it what matters and what to ignore, for example: "Checkout and sign-in matter most. Ignore 404s from crawlers." |
+| **Data retention** | How long Signal keeps findings and investigations. Team plan. See [Data retention](/signal/data-retention). |
+
+## Sources
+
+- **Telemetry** lists the connected sources. Click **Manage** to see what a source reads, choose what it sends to Superlog, reconnect it, or disconnect it. Click **Add source** to connect another.
+- **Code** shows the GitHub repositories Signal reads. Click **Edit** to change them.
+- **Context** lists Linear, Jira, and the Slack channels Signal searches for known issues. Click **Add context** to connect Linear or Jira.
+
+See [Sources](/signal/sources) for what each source does.
+
+## Notifications
+
+| Group | What it sets | Page |
+|---|---|---|
+| **Slack** | The Slack workspace and the **Findings channel** | [Slack](/signal/slack) |
+| **Discord** | The channel webhook URL | [Discord](/signal/discord) |
+| **Email** | **Email every finding** to every member | [Email](/signal/email) |
+| **PagerDuty** | The integration key and the severities that page | [PagerDuty](/signal/pagerduty) |
+| **Jira** | Off, with a button, or every finding, and the project and issue type | [Jira](/signal/jira) |
+| **Coding agents** | The agent buttons on each Slack message, and **Send to Replicas** | [Slack](/signal/slack#coding-agent-buttons) |
+
+## Plan
+
+Shows your plan, the findings used this month, and when they reset. Click **Switch to** the other plan, or click **Manage billing** to change the payment method, see invoices, or cancel. See [Plans and billing](/signal/billing).

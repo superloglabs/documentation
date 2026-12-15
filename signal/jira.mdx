@@ -1,0 +1,45 @@
+---
+title: "Jira"
+description: "File Signal findings as Jira issues, and skip problems already filed in Jira."
+---
+
+Signal can file findings as Jira issues, from a button or for every finding. With Jira connected, it also searches your issues during each investigation and skips problems already filed. Jira Cloud only.
+
+## Connect Jira
+
+Open **Setup → Notifications** and click **Connect Jira**, or open **Setup → Sources** and add Jira under **Context**. Choose how to connect:
+
+| Option | How it works |
+|---|---|
+| **Atlassian sign-in** | Approve access and pick your site. Issues are created as you. If your Atlassian account has several sites, choose the one Signal files findings in. |
+| **API token** | Enter the Jira site, an Atlassian account email, and an API token. Issues are created as the account that owns the token. A service account that can create issues in the project works best. |
+
+To create an API token, open **API tokens** in your Atlassian account settings. Signal stores the token encrypted and uses it only to file findings and search issues.
+
+## Choose how findings are filed
+
+Under **Setup → Notifications → Jira**, set **File findings in Jira**:
+
+| Mode | What it does |
+|---|---|
+| **Off** | Findings are not filed in Jira. |
+| **With a button** | Members file a finding with **Create Jira issue** on its page, or **To Jira** on its Slack message. |
+| **Every finding** | Signal files every finding it posts, starting now. Findings kept below the minimum severity are not filed. |
+
+Then choose the **Project** and the **Issue type**. Signal picks **Bug** when the project has it.
+
+## The issue
+
+The issue's summary is the finding's number and title, such as `[SIG-012] Checkout fails for saved cards`. Its description has what the finding page shows: the summary, impact, root cause, suggested fix, evidence, and a link back to the finding.
+
+Each finding is filed once. Before creating an issue, Signal searches the project for one already filed for the finding and uses it. The finding page, the Slack message, and the Discord message link to the issue.
+
+## When filing fails
+
+The finding page shows why:
+
+| Message | Fix |
+|---|---|
+| Jira refused the connection's API token. Reconnect Jira. | Reconnect Jira from **Setup → Notifications**. |
+| Jira could not find the project or issue type. | Choose the project and issue type again. |
+| Jira refused the issue: … | Jira's own reason, such as a required field the project adds. Make the field optional or choose another issue type. |

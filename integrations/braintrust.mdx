@@ -1,0 +1,27 @@
+---
+title: "Braintrust"
+description: "Connect Braintrust so Signal can read your LLM logs, traces, scores, and experiments."
+---
+
+Signal reads your Braintrust LLM logs, traces, scores, and experiments. It never changes anything in Braintrust.
+
+## What Signal reads
+
+- Project logs and spans, with their errors, latency, and scores.
+- Experiments.
+
+## Connect Braintrust
+
+<Steps>
+  <Step title="Create an API key">
+    In Braintrust, open **Settings → API keys**. Create a key for Signal, scoped to the organization it should read. Braintrust shows the key only once.
+  </Step>
+  <Step title="Paste it in Superlog">
+    Open **Setup → Sources**, click **Add source**, and choose **Braintrust**. Paste the key. If the key reaches several organizations, enter the **Organization name**. Click **Connect Braintrust**. The key is stored encrypted and used only to read.
+  </Step>
+</Steps>
+
+## How findings use Braintrust
+
+- **Sweeps.** If none of your telemetry reaches Superlog, Signal checks Braintrust every 15 minutes. It looks for log spans with errors, and for latency or scores that changed from the hour before. See [How findings work](/signal/how-it-works#where-problems-come-from).
+- **Investigations.** Signal queries Braintrust for evidence and impact while it investigates any problem.

@@ -1,0 +1,33 @@
+---
+title: "Render"
+description: "Connect Render so Superlog reads the logs of your Render services and Signal investigates new errors in them."
+---
+
+Superlog reads the logs of the Render services you choose every minute. Errors in those logs become error issues, so Signal sees each new error as it happens. Superlog never changes anything in Render.
+
+## What Superlog reads
+
+- Service and request logs of the services and workspaces you choose.
+
+## Connect Render
+
+<Steps>
+  <Step title="Create an API key">
+    In Render, open **Account Settings → API Keys** and create a key. A Render key reaches every workspace you belong to. Superlog only reads services and logs with it.
+  </Step>
+  <Step title="Paste it in Superlog">
+    Open **Setup → Sources**, click **Add source**, and choose **Render**. Paste the key and click **Connect Render**. The key is stored encrypted.
+  </Step>
+  <Step title="Choose what to read">
+    Click **Add service or workspace** and choose the Render services, or whole workspaces, whose logs Superlog reads. A workspace covers every service in it.
+  </Step>
+</Steps>
+
+## How findings use Render
+
+- **Errors.** Error lines in the logs become error issues, like any telemetry that reaches Superlog. A new or regressed issue is a problem for Signal to investigate. See [How findings work](/signal/how-it-works#where-problems-come-from).
+- **Investigations.** Signal reads the stored logs for evidence and impact.
+
+## Disconnect
+
+In **Setup → Sources**, click **Manage** on Render, then disconnect. Superlog deletes the stored key and stops reading Render logs. To stop the key working, delete it in Render's **Account Settings**.

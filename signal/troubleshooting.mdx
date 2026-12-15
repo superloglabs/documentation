@@ -1,0 +1,57 @@
+---
+title: "Troubleshooting"
+description: "What to check when Signal posts no findings, misses a problem, or cannot post."
+---
+
+## Signal posts no findings
+
+Signal posts only problems that stop real users and that nobody is tracking yet. An empty **Findings** page can mean your production is healthy. Check these in order:
+
+<Steps>
+  <Step title="Signal is on">
+    The **Setup** header shows **Signal is on**. If it is off, turn on **Investigate and post findings** in **Setup → General**. Turning it on needs a plan.
+  </Step>
+  <Step title="A source sends errors">
+    Open **Setup → Sources** and check each source:
+
+    - **OpenTelemetry.** Its page lists each service as data arrives. No services means no data.
+    - **Railway.** Choose the environments to read on the Railway source. Without one, no logs arrive.
+    - **Render.** Choose the services or workspaces to read.
+    - **Datadog, Grafana, Axiom, Honeycomb, Langfuse, Braintrust.** These are swept only when no telemetry reaches Superlog. See [Sources](/signal/sources).
+  </Step>
+  <Step title="Findings are below the minimum severity">
+    Findings below **Post findings from** are kept on the **Findings** page but not posted. Lower the severity in **Setup → General** to post them.
+  </Step>
+  <Step title="The daily investigation limit is spent">
+    A noisy service can use **Investigations per day** early in the day. Add it to **Skip these services**, or raise the limit, in **Setup → General**.
+  </Step>
+</Steps>
+
+## Signal missed a problem
+
+- **It was already known.** Signal skips a problem when a Superlog alert is firing for it, a Linear or Jira issue tracks it, a GitHub issue or pull request reports it, or your team discussed it in a scanned Slack channel. See [How findings work](/signal/how-it-works#problems-you-already-know-about).
+- **It was dismissed earlier.** A dismissed problem is skipped for the cooldown in **Look again at dismissed problems**. It comes back sooner if it regresses, or if its hourly count reaches three times the count at dismissal and at least 10 an hour.
+- **It looked internal.** Errors from staging, test scripts, or only internal staff are dismissed. If a service or environment matters, say so in **Notes for Signal**.
+- **It was logged as a warning.** Signal reads error-level logs. If your services log real failures as warnings, [contact us](https://cal.com/superlog/yc) to include warnings.
+
+## Slack or Discord refuses posts
+
+When Slack or Discord refuses a post, workspace owners and admins get one email. Signal keeps investigating. A finding it cannot post expires after 24 hours.
+
+| Cause | Fix |
+|---|---|
+| The Superlog app is no longer in the Slack channel | In Slack, open the channel and run `/invite @Superlog`. Or choose another channel. |
+| The Slack channel was archived or deleted | Choose another channel in **Setup → Notifications**. |
+| Superlog's Slack access was revoked, or Slack was disconnected | Reconnect Slack in **Setup → Notifications**, then choose a channel. |
+| The Discord webhook was deleted or its URL changed | In Discord, open the channel's settings, then **Integrations**, then **Webhooks**, and copy a webhook URL. Paste it under **Setup → Notifications → Discord**. |
+
+The next successful post clears the problem.
+
+## PagerDuty or Jira fails
+
+- **PagerDuty.** **Setup → Notifications** shows when PagerDuty refused a page and why. See [PagerDuty](/signal/pagerduty#when-pagerduty-refuses-a-page).
+- **Jira.** The finding page shows why filing failed. See [Jira](/signal/jira#when-filing-fails).
+
+## Still stuck
+
+Ask in [Discord](https://discord.gg/wJ56aRh8hx) or [book a call](https://cal.com/superlog/yc).

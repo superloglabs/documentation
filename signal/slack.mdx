@@ -1,0 +1,63 @@
+---
+title: "Slack"
+description: "Signal posts each finding to a Slack channel, with feedback, Jira, and coding agent buttons."
+---
+
+Signal posts each finding to the Slack channel you choose. The message has buttons to give feedback, copy a fix prompt, file the finding in Jira, and open it in a coding agent.
+
+## Connect Slack
+
+In [setup](/signal/quickstart), choose **Slack** on the **Where should Signal post findings?** step. Or open **Setup → Notifications** and click **Connect Slack**. Approve the Superlog app in your Slack workspace, then choose the **Findings channel**.
+
+To post in a private channel, invite the Superlog app to it first. If the app is in no channel yet, invite it in Slack and click **Refresh channels**.
+
+## The message
+
+Each finding is posted as **New incident**, with:
+
+- The severity, linked to the finding's page.
+- The title and a one-line summary of who is affected.
+- The service, when it was found, and the finding's number.
+- A link to its Jira issue, once it has one.
+
+A reply in the thread gives the root cause, the impact, and the suggested fix.
+
+## Buttons
+
+| Button | What it does |
+|---|---|
+| **👍** | Marks the finding helpful. The message shows who marked it. |
+| **👎** | Marks it not helpful. Later investigations read your not-helpful findings. |
+| **📄 Copy prompt** | Replies with a prompt only you can see. Paste it into your coding agent. |
+| **To Jira** | Files the finding in Jira. Shown when [Jira filing](/signal/jira) is **With a button**. |
+| **Send to Replicas** | Starts your Replicas automation with the finding's prompt. Shown when Replicas is connected. |
+| Coding agents | Open the agent with the fix prompt filled in. |
+
+## Coding agent buttons
+
+Choose the agents under **Setup → Notifications → Coding agents**. Each opens a new session with a prompt about the finding filled in, and waits for you to send it. The links go straight to the agent, so Signal never sees the click.
+
+| Agent | Opens |
+|---|---|
+| Claude | Claude Code in the terminal, the Claude desktop app, or Claude Code on the web. Choose which. |
+| Codex | The Codex app |
+| Conductor | The Conductor app |
+| Capy | Capy on the web |
+| cmux | The cmux app, or its download page |
+| Replicas | Replicas on the web |
+
+Claude and Codex are on by default. Drag agents to reorder them. Agents get a button while they fit on one line with the other buttons. The rest go in the **⋯** menu.
+
+Click **Send test message** to post a sample message to the findings channel and try the buttons.
+
+### Send to Replicas
+
+**Send to Replicas** starts a Replicas automation instead of opening a prompt. In Replicas, create an automation with a custom webhook trigger. Paste its URL under **Send to Replicas** and click **Connect Replicas**. The URL is stored encrypted. Anyone with it can start the automation.
+
+## Skip problems discussed in Slack
+
+Turn on **Scan Slack to exclude known issues** and choose channels, in setup or under **Setup → Sources**. Signal searches those channels during each investigation and skips problems your team already discussed. It is off until you turn it on.
+
+## When Slack refuses a post
+
+If Slack refuses a post, for example because the app was removed from the channel or the channel was archived, workspace owners and admins get one email. Signal keeps investigating. Findings it cannot post expire after 24 hours. The next successful post or a new channel clears the problem. See [Troubleshooting](/signal/troubleshooting#slack-or-discord-refuses-posts).

@@ -1,0 +1,30 @@
+---
+title: "Data retention"
+description: "Choose how long Signal keeps findings, investigations, and the error and log details it stored for them."
+---
+
+By default, Signal keeps findings, investigations, and the error and log details it stored for them until the workspace is deleted. On the Team plan, you can choose a shorter period.
+
+## Choose a period
+
+Open **Setup → General** and set **Data retention** to **Keep everything**, **30 days**, **60 days**, **90 days**, or **1 year**.
+
+Choosing a period needs the [Team plan](/signal/billing). A workspace that leaves Team keeps the period it chose, and can still switch back to **Keep everything**.
+
+## What is deleted
+
+Signal checks every 10 minutes and deletes data older than the period:
+
+- **Findings**, by when they were found, with their events and conclusion. If the problem happens again, Signal can report it again.
+- **Investigations**, once they finished, with their transcripts and conclusions. An investigation a kept finding points to stays.
+- **Problems and log groups** Signal has not seen for the whole period, unless they are being investigated.
+
+A workspace with a long history is cleared over several passes. A finding waiting to be billed stays until it is billed.
+
+## What is not deleted
+
+Retention covers only Signal's own data. It does not delete:
+
+- Messages already posted to Slack or Discord, emails, PagerDuty incidents, or Jira issues.
+- Error issues in **Errors**.
+- Logs, traces, and metrics stored in Superlog. These are kept for 30 days.

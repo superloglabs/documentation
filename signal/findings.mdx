@@ -1,0 +1,44 @@
+---
+title: "Work with findings"
+sidebarTitle: "Work with findings"
+description: "Browse findings, read a finding's evidence, give feedback, file it in Jira, and hand it to a coding agent."
+---
+
+## Findings list
+
+**Findings** in the sidebar lists every finding, newest first, with its severity and when it was found. Search by text, filter by date, and click **Load more** for older findings. Findings below the **Post findings from** severity are listed here too.
+
+## A finding's page
+
+Open a finding from the list, or from the severity link in its Slack message, email, or PagerDuty incident. The page shows:
+
+| Section | What it says |
+|---|---|
+| **Impact** | Affected users and requests, with counts |
+| **Root cause** | Why it happens, from telemetry and your code |
+| **Suggested fix** | A change to make, when Signal has one |
+| **Evidence** | The logs, traces, metrics, provider results, and code Signal read, with charts and tables of the data |
+| **Prompt** | The prompt **Copy prompt** copies |
+| **Properties** | Severity, status, service, users, requests, when it was found, and the Jira issue |
+
+## Actions
+
+| Action | What it does |
+|---|---|
+| **Copy prompt** | Copies a prompt for your coding agent. It contains the finding and its evidence, and asks the agent to check the evidence against the code before it changes anything. |
+| **Create Jira issue** | Files the finding in Jira. Shown when [Jira filing](/signal/jira) is **With a button**. |
+| **Mark as irrelevant** | Tells Signal the finding was not useful. Later investigations read irrelevant findings. **Restore finding** undoes it. |
+
+In Slack, **👍** marks a finding accepted and **👎** marks it irrelevant. Coding agent buttons open the finding in Claude, Codex, and other agents. See [Slack](/signal/slack#buttons).
+
+## Statuses
+
+| Status | Meaning |
+|---|---|
+| New | Posted, with no feedback yet |
+| Accepted | Someone marked it helpful |
+| Irrelevant | Someone marked it not helpful or irrelevant |
+
+## Usage
+
+**Usage** in the sidebar shows findings per day for the billing period, split into accepted findings and findings not yet accepted. See [Plans and billing](/signal/billing).

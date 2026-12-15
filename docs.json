@@ -34,67 +34,87 @@
   "navigation": {
     "tabs": [
       {
-        "tab": "Documentation",
+        "tab": "Signal",
         "groups": [
           {
             "group": "Get started",
             "pages": [
-              "index",
-              "findings/quickstart",
-              "findings/how-it-works",
-              "findings/settings",
-              "settings/billing"
+              "signal/overview",
+              "signal/quickstart",
+              "signal/how-it-works"
             ]
           },
           {
-            "group": "Integrations",
+            "group": "Sources",
             "pages": [
-              "integrations/overview",
+              "signal/sources",
               {
-                "group": "Errors and observability",
+                "group": "Telemetry",
                 "pages": [
                   "integrations/sentry",
                   "integrations/datadog",
                   "integrations/grafana",
-                  "integrations/posthog",
                   "integrations/axiom",
                   "integrations/honeycomb",
-                  "integrations/signoz",
-                  "integrations/better-stack",
-                  "integrations/clickstack"
+                  "integrations/posthog",
+                  "integrations/langfuse",
+                  "integrations/braintrust"
                 ]
               },
               {
-                "group": "Cloud and deploys",
+                "group": "Cloud and hosting",
                 "pages": [
                   "integrations/aws",
                   "integrations/google-cloud",
-                  "integrations/cloudflare",
                   "integrations/vercel",
-                  "integrations/railway"
+                  "integrations/railway",
+                  "integrations/render"
                 ]
               },
               {
-                "group": "Data and AI",
-                "pages": [
-                  "integrations/supabase",
-                  "integrations/upstash",
-                  "integrations/langfuse"
-                ]
-              },
-              {
-                "group": "Code and collaboration",
+                "group": "Code and context",
                 "pages": [
                   "integrations/github",
-                  "integrations/slack",
-                  "integrations/linear",
-                  "integrations/discord",
-                  "integrations/devrev",
-                  "integrations/custom-mcp"
+                  "integrations/linear"
                 ]
               }
             ]
           },
+          {
+            "group": "Where findings go",
+            "pages": [
+              "signal/slack",
+              "signal/discord",
+              "signal/email",
+              "signal/pagerduty",
+              "signal/jira"
+            ]
+          },
+          {
+            "group": "Configure",
+            "pages": [
+              "signal/settings",
+              "signal/findings",
+              "signal/data-retention"
+            ]
+          },
+          {
+            "group": "Billing",
+            "pages": [
+              "signal/billing"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "signal/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Telemetry & automations",
+        "groups": [
           {
             "group": "Store telemetry",
             "pages": [
@@ -129,6 +149,42 @@
               "automations/overview",
               "tag-mode",
               "automations/models"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/overview",
+              {
+                "group": "Errors and observability",
+                "pages": [
+                  "integrations/signoz",
+                  "integrations/better-stack",
+                  "integrations/clickstack"
+                ]
+              },
+              {
+                "group": "Cloud and deploys",
+                "pages": [
+                  "integrations/cloudflare"
+                ]
+              },
+              {
+                "group": "Data and AI",
+                "pages": [
+                  "integrations/supabase",
+                  "integrations/upstash"
+                ]
+              },
+              {
+                "group": "Code and collaboration",
+                "pages": [
+                  "integrations/slack",
+                  "integrations/discord",
+                  "integrations/devrev",
+                  "integrations/custom-mcp"
+                ]
+              }
             ]
           },
           {
@@ -403,11 +459,11 @@
   "redirects": [
     {
       "source": "/how-it-works",
-      "destination": "/findings/how-it-works"
+      "destination": "/signal/how-it-works"
     },
     {
       "source": "/quickstart",
-      "destination": "/findings/quickstart"
+      "destination": "/signal/quickstart"
     },
     {
       "source": "/introduction",
@@ -484,6 +540,22 @@
     {
       "source": "/shield/identify-users",
       "destination": "/shield/quickstart"
+    },
+    {
+      "source": "/findings/quickstart",
+      "destination": "/signal/quickstart"
+    },
+    {
+      "source": "/findings/how-it-works",
+      "destination": "/signal/how-it-works"
+    },
+    {
+      "source": "/findings/settings",
+      "destination": "/signal/settings"
+    },
+    {
+      "source": "/settings/billing",
+      "destination": "/signal/billing"
     }
   ],
   "footer": {

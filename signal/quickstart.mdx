@@ -1,0 +1,74 @@
+---
+title: "Set up Signal"
+sidebarTitle: "Quickstart"
+description: "Connect your telemetry, choose the repositories Signal reads, choose where findings go, and choose a plan."
+---
+
+Setup has five steps. It opens when you sign in to a new workspace, and stays under **Setup** in the sidebar.
+
+<Steps>
+  <Step title="Connect your telemetry">
+    Connect at least one source Signal reads to find problems:
+
+    | Source | How it connects |
+    |---|---|
+    | OpenTelemetry | Paste a prompt into your coding agent. It adds Superlog as an exporter with a new ingest key. |
+    | [Sentry](/integrations/sentry) | OAuth |
+    | [Datadog](/integrations/datadog) | API key and application key |
+    | [Grafana](/integrations/grafana) | OAuth for Grafana Cloud, or a service account token |
+    | [Axiom](/integrations/axiom) | OAuth |
+    | [AWS CloudWatch](/integrations/aws) | One CloudFormation stack |
+    | [Google Cloud](/integrations/google-cloud) | Google sign-in |
+    | [Railway](/integrations/railway) | OAuth |
+    | [Render](/integrations/render) | API key |
+    | [Vercel](/integrations/vercel) | Vercel integration |
+    | [PostHog](/integrations/posthog) | OAuth |
+    | [Langfuse](/integrations/langfuse) | Public and secret key |
+    | [Braintrust](/integrations/braintrust) | API key |
+
+    Click a source to open its connect page. The OpenTelemetry page shows each service as data arrives. See [Sources](/signal/sources) for what Signal does with each one.
+  </Step>
+  <Step title="Connect GitHub and select repositories">
+    Click **Connect GitHub** and install the Superlog GitHub App. Then select the repositories Signal may read to find the cause of a problem. Signal never changes them.
+
+    You can skip this step. Without code, Signal explains problems from telemetry alone.
+  </Step>
+  <Step title="Choose where findings go">
+    Pick one:
+
+    - **Slack.** Connect your Slack workspace and choose the **Findings channel**. To post in a private channel, invite the Superlog app to it first. See [Slack](/signal/slack).
+    - **Discord.** Paste a channel webhook URL. Signal posts a test message to check it. See [Discord](/signal/discord).
+    - **Email.** Signal emails every finding to every workspace member. See [Email](/signal/email).
+
+    You can add the others, and [PagerDuty](/signal/pagerduty) and [Jira](/signal/jira), later in **Setup → Notifications**.
+  </Step>
+  <Step title="Add more context">
+    Connect [Linear](/integrations/linear) or [Jira](/signal/jira) so Signal skips problems your team already tracks.
+
+    Turn on **Scan Slack to exclude known issues** and choose channels. Signal then skips problems your team already discussed there.
+
+    This step is optional.
+  </Step>
+  <Step title="Choose your plan">
+    Choose **Pro** or **Team** and pay in checkout. Signal turns on when checkout finishes and opens **Findings**. See [Plans and billing](/signal/billing).
+  </Step>
+</Steps>
+
+## After setup
+
+- **Findings** lists every finding, with its severity and when it was found. See [Work with findings](/signal/findings).
+- **Usage** shows findings per day, and how many your team accepted.
+- **Setup** holds the same settings in four sections: **General**, **Sources**, **Notifications**, and **Plan**. See [Settings](/signal/settings).
+
+Signal posts a finding only when it confirms a problem. Until then, **Findings** is empty. If it stays empty, see [Troubleshooting](/signal/troubleshooting).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="How findings work" icon="magnifying-glass" href="/signal/how-it-works">
+    What Signal reads, reports, and skips.
+  </Card>
+  <Card title="Settings" icon="sliders" href="/signal/settings">
+    Minimum severity, daily limit, skipped services, and notes.
+  </Card>
+</CardGroup>

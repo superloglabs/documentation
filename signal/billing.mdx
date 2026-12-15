@@ -1,10 +1,10 @@
 ---
 title: "Plans and billing"
 sidebarTitle: "Plans and billing"
-description: "Superlog plans, what counts as a finding, extra findings, telemetry storage, and how to change your plan."
+description: "Signal plans, what counts as a finding, extra findings, telemetry storage, and how to change your plan."
 ---
 
-Superlog plans are priced by findings. Only findings posted to Slack count.
+Signal plans are priced by findings. Only posted findings count.
 
 | Plan | Price | Seats | Findings | Support |
 |---|---|---|---|---|
@@ -12,25 +12,27 @@ Superlog plans are priced by findings. Only findings posted to Slack count.
 | **Team** | $200 / month | Unlimited | 100 included a month, then $2.50 per extra finding | Email |
 | **Enterprise** | Custom | Unlimited | Custom limits | Support SLA |
 
+Team also lets you choose how long Signal keeps findings. See [Data retention](/signal/data-retention).
+
 Enterprise adds SSO and SAML, audit logs, and invoice billing. [Talk to us](https://cal.com/superlog/yc).
 
 There is no free plan. Workspaces created on the earlier automations product keep their existing plan in **Settings → Billing**.
 
 ## What counts as a finding
 
-A finding counts when Superlog posts it to your Slack channel. These do not count:
+A finding counts when Signal posts it. These do not count:
 
 - Investigations and sweeps.
-- Problems Superlog dismissed.
+- Problems Signal dismissed.
 - Findings below your minimum severity, which stay on the **Findings** page.
 
 Each finding counts once.
 
 ## Extra findings
 
-Superlog keeps investigating and posting after you use your included findings. Each extra finding costs $2.50 on Pro and Team. Extra findings are billed at the end of the billing month. Included findings reset at the start of each billing month.
+Signal keeps investigating and posting after you use your included findings. Each extra finding costs $2.50 on Pro and Team. Extra findings are billed at the end of the billing month. Included findings reset at the start of each billing month.
 
-To limit how many investigations run in a day, set **Investigations per day** in [Finding settings](/findings/settings#general).
+To limit how many investigations run in a day, set **Investigations per day** in [Settings](/signal/settings#general).
 
 ## Seats
 
@@ -46,7 +48,7 @@ Superlog stores logs, traces, and metrics for 30 days. Every plan includes, each
 | Logs | 5M | $0.50 per million |
 | Metric points | 10M | $0.20 per million |
 
-You can also keep your telemetry in the tools you already use. Superlog reads it there.
+You can also keep your telemetry in the tools you already use. Signal reads it there.
 
 ## Check usage
 
@@ -59,4 +61,4 @@ In **Setup → Plan**:
 - Click **Switch to Team** to move from Pro to Team at any time. On Team, **Switch to Pro** moves back.
 - Click **Manage billing** to change the payment method, see invoices, or cancel the plan.
 
-The first plan is chosen in the last step of [setup](/findings/quickstart). Superlog turns on when checkout finishes.
+The first plan is chosen in the last step of [setup](/signal/quickstart). Signal turns on when checkout finishes.

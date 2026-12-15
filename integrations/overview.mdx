@@ -8,7 +8,7 @@ Integrations connect Superlog to the tools you already use. Connections belong t
 
 ## Connect an integration
 
-- **During setup.** The telemetry sources, GitHub, Slack, and Linear connect from [setup](/findings/quickstart), and later from **Setup → Sources**.
+- **During setup.** The telemetry sources, GitHub, Slack, and Linear connect from [setup](/signal/quickstart), and later from **Setup → Sources**.
 - **From Integrations.** Open **Integrations**, find the tool under **Marketplace**, and click **Add**. Connected tools move to **Connected integrations**, where **Manage** opens their settings.
 
 Depending on the tool, you approve access on the provider's site, paste an API key, or create a stack in your cloud account.
@@ -40,6 +40,7 @@ Depending on the tool, you approve access on the provider's site, paste an API k
 | [Cloudflare](/integrations/cloudflare) | — | Yes | Connector |
 | [Vercel](/integrations/vercel) | Drains | Yes | Connector |
 | [Railway](/integrations/railway) | Runtime logs | Yes | Connector |
+| [Render](/integrations/render) | Service logs | Yes | — |
 
 ### Data and AI
 
@@ -48,19 +49,21 @@ Depending on the tool, you approve access on the provider's site, paste an API k
 | [Supabase](/integrations/supabase) | — | Yes | Connector |
 | [Upstash](/integrations/upstash) | — | Yes | — |
 | [Langfuse](/integrations/langfuse) | Sweeps | Yes | — |
+| [Braintrust](/integrations/braintrust) | Sweeps | Yes | — |
 
 ### Code and collaboration
 
 | Integration | Used for |
 |---|---|
 | [GitHub](/integrations/github) | Code Superlog reads to find the cause. Issues and pull requests that show a problem is known. Automations open pull requests. |
-| [Slack](/integrations/slack) | The findings channel. Channels Superlog searches for known issues. Automation triggers and tag mode. |
+| [Slack](/integrations/slack) | The [findings channel](/signal/slack). Channels Superlog searches for known issues. Automation triggers and tag mode. |
 | [Linear](/integrations/linear) | Issues that show a problem is already tracked. Automations create issues. |
-| [Discord](/integrations/discord) | The `/automate` command starts automations. |
+| [Jira](/signal/jira) | Issues that show a problem is already tracked. Signal files findings as issues. |
+| [Discord](/integrations/discord) | The `/automate` command starts automations. Signal posts findings through a [channel webhook](/signal/discord). |
 | [DevRev](/integrations/devrev) | New tickets start automations. |
 | [Custom MCP](/integrations/custom-mcp) | Tools from your own MCP server for automations and tag mode. |
 
-"Sweeps" means Superlog checks the tool on a schedule only when none of your telemetry reaches Superlog. See [How findings work](/findings/how-it-works#where-problems-come-from).
+"Sweeps" means Superlog checks the tool on a schedule only when none of your telemetry reaches Superlog. See [How findings work](/signal/how-it-works#where-problems-come-from).
 
 "Slack alerts" means the tool posts alerts to a Slack channel, and a Slack **New message in channel** trigger on that channel starts the automation.
 
